@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+        }
+        .form-div{
+            background-color: #eee;
+            margin: auto;
+            margin-top: 40px;
+            padding: 40px;
+            width: 30%;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgb(173, 169, 169);
+        }
+        form{
+           display: flex;
+           flex-flow: column wrap;
+           justify-content: center;
+           gap: 20px;
+           width: 80%;
+           padding: 20px;
+           margin: auto;
+        }
+        input{
+            padding: 10px;
+            width: 90%;
+            border-radius: 6px;
+            border: 1px solid black;
+            align-self: center;
+        }
+        .btn{
+            padding: 10px;
+            min-width: 20%;
+            margin-left: 5px;
+            color: rgb(255, 255, 255);
+            align-self: flex-start;
+            font-weight: bold;
+            border: 1px solid black;
+            border-radius: 6px;
+            background: linear-gradient(135deg, #32cd32, #228b22);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            cursor: pointer;
+        }
+        .btn:hover {
+            background-color: #2ecc71;
+            transform: scale(1.05);
+            transition: all 0.3s ease;
+            }
+        
+        .posts{
+            display: flex;
+            flex-flow: row wrap;
+            justify-content: space-evenly;
+            margin: 0;
+            padding: 0;
+        }
+        .post{
+            background-color: rgb(219, 219, 202);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            margin: 15px;
+            margin-top: 70px;
+            padding:  20px 0;
+            display: flex;
+            flex-flow: column wrap;
+            align-content: center;
+            gap: 20px;
+            width: 30%;
+            border-radius: 10px;
+        }
+        .posts div h2, .posts div p, .posts div img{
+            text-align: center;
+        }
+        .posts img{
+            width: 80%;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        .posts img:hover {
+            transform: scale(1.05);
+            transition: all 0.3s ease;
+            }
+        .delete{
+            padding: 10px;
+            min-width: 20%;
+            color: rgb(255, 255, 255);
+            align-self: flex-start;
+            font-weight: bold;
+            border: 1px solid black;
+            border-radius: 6px;
+            background: linear-gradient(135deg, #c21524, #e0322c);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            cursor: pointer;            
+        }
+        .delete:hover {
+            background-color: #2ecc71;
+            transform: scale(1.05);
+            transition: all 0.3s ease;
+            }
+        .edit{
+            padding: 10px;
+            min-width: 20%;
+            color: rgb(255, 255, 255);
+            align-self: flex-start;
+            font-weight: bold;
+            border: 1px solid black;
+            border-radius: 6px;
+            background: linear-gradient(135deg, #32cd32, #228b22);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            cursor: pointer;
+        }
+        .edit:hover {
+            background-color: #d10000;
+            transform: scale(1.05);
+            transition: all 0.3s ease;
+            }
+        
+    </style>
+</head>
+<body>
+    <div class="form-div">
+        <form action="">
+                <input type="text" class="title" id="title" placeholder="Title" required>
+                <input type="text" class="describtion" id="describtion" placeholder="Describtion">
+                <input type="url" class="image" id="image" placeholder="Enter Photo Url" required>
+                <button class="btn" id="save">Save</button>
+        </form>
+    </div>
+    <div id="posts" class="posts">
+
+    </div>
+    
+
+
+    <script>
+        let saveBtn = document.getElementById("save");
+        let title = document.getElementById("title");
+        let describtion = document.getElementById("describtion");
+        let image = document.getElementById("image");
+        let posts = document.getElementById("posts");
+        let currentEditingPost = null;
+        function clearForm() {
+            title.value = "";
+            describtion.value = "";
+            image.value = "";
+        }
+        saveBtn.addEventListener("click", function (e) {
+            e.preventDefault();
+            
+            if (currentEditingPost) {
+                currentEditingPost.querySelector("h2").textContent = title.value;
+                currentEditingPost.querySelector("p").textContent = describtion.value;
+                currentEditingPost.querySelector("img").src = image.value;
+                currentEditingPost = null;
+                clearForm()
+                saveBtn.textContent = "Save";
+            } else {
+                let postTitle = document.createElement("h2");
+                postTitle.textContent = title.value;
+                let postDescribtion = document.createElement("p");
+                postDescribtion.textContent = describtion.value;
+                let postImage = document.createElement("img");
+                postImage.src = image.value;
+                let postdiv = document.createElement("div");
+                let deleteBtn = document.createElement("button");
+                deleteBtn.textContent = "Delete";
+                deleteBtn.classList.add("delete");
+                let editBtn = document.createElement("button");
+                editBtn.textContent = "Edit";
+                editBtn.classList.add("edit");
+                postdiv.appendChild(postTitle);
+                postdiv.appendChild(postImage);
+                postdiv.appendChild(postDescribtion);            
+                postdiv.appendChild(deleteBtn);            
+                postdiv.appendChild(editBtn);            
+                posts.appendChild(postdiv);
+                postdiv.classList.add("post");
+                deleteBtn.addEventListener("click", function (e) {
+                    e.preventDefault();
+                    let parent = deleteBtn.parentNode;
+                    parent.remove()
+                })
+                editBtn.addEventListener("click", function (e) {
+                    e.preventDefault();
+                    saveBtn.textContent = "Update";
+                    let parent = editBtn.parentNode;
+                    title.value = postTitle.textContent;
+                    describtion.value = postDescribtion.textContent;
+                    image.value = postImage.src;
+                    currentEditingPost = parent;
+                    
+                    })
+                clearForm()
+            }
+        })
+        
+
+    </script>
+</body>
+</html>
